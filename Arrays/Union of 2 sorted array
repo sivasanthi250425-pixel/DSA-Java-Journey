@@ -1,0 +1,79 @@
+
+import java.util.*;
+
+public class Main {
+
+    public static ArrayList<Integer> union(int[] arr1, int[] arr2) {
+
+        ArrayList<Integer> result = new ArrayList<>();
+
+        int i = 0;
+        int j = 0;
+
+        while (i < arr1.length && j < arr2.length) {
+
+            int num;
+
+            if (arr1[i] < arr2[j]) {
+
+                num = arr1[i];
+                i++;
+
+            } else if (arr1[i] > arr2[j]) {
+
+                num = arr2[j];
+                j++;
+
+            } else {
+
+                num = arr1[i];
+
+                i++;
+                j++;
+            }
+
+            if (result.size() == 0 ||
+                result.get(result.size() - 1) != num) {
+
+                result.add(num);
+            }
+        }
+
+        while (i < arr1.length) {
+
+            int num = arr1[i];
+
+            if (result.size() == 0 ||
+                result.get(result.size() - 1) != num) {
+
+                result.add(num);
+            }
+
+            i++;
+        }
+
+        while (j < arr2.length) {
+
+            int num = arr2[j];
+
+            if (result.size() == 0 ||
+                result.get(result.size() - 1) != num) {
+
+                result.add(num);
+            }
+
+            j++;
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr1 = {1, 2, 3, 4, 5};
+
+        int[] arr2 = {2, 3, 4, 6, 7};
+
+        System.out.println(union(arr1, arr2));
+    }
+}
