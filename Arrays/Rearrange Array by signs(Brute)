@@ -1,0 +1,42 @@
+
+import java.util.*;
+
+public class Main {
+
+    public static int[] rearrangeArray(int[] arr) {
+
+        ArrayList<Integer> positive = new ArrayList<>();
+        ArrayList<Integer> negative = new ArrayList<>();
+
+        // Separate positive and negative elements
+        for (int num : arr) {
+
+            if (num > 0) {
+                positive.add(num);
+            } else {
+                negative.add(num);
+            }
+        }
+
+        int[] result = new int[arr.length];
+
+        // Place positive and negative alternately
+        for (int i = 0; i < positive.size(); i++) {
+
+            result[2 * i] = positive.get(i);
+
+            result[2 * i + 1] = negative.get(i);
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arr = {3, 1, -2, -5, 2, -4};
+
+        int[] result = rearrangeArray(arr);
+
+        System.out.println(Arrays.toString(result));
+    }
+}
